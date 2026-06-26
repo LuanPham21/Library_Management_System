@@ -8,4 +8,4 @@ import { BorrowRecordController } from './borrow-record.controller';
   controllers: [BorrowRecordController],
   providers: [BorrowRecordService, PrismaService],
 })
-export class BorrowRecordModule { }
+export class BorrowRecordModule {}

@@ -56,7 +56,7 @@ describe('BookController', () => {
         meta: { page: 1, pageSize: 10, total: 0, totalPages: 0 },
       };
 
-      jest.spyOn(bookService, 'findAll').mockResolvedValue(expected as any);
+      jest.spyOn(bookService, 'findAll').mockResolvedValue(expected);
 
       const result = await controller.findAll(query);
 
@@ -86,9 +86,7 @@ describe('BookController', () => {
         meta: { page: 1, pageSize: 10, total: 0, totalPages: 0 },
       };
 
-      jest
-        .spyOn(bookService, 'findBookByAuthorId')
-        .mockResolvedValue(expected as any);
+      jest.spyOn(bookService, 'findBookByAuthorId').mockResolvedValue(expected);
 
       const result = await controller.findBookByAuthorId('author-1', query);
 
@@ -110,7 +108,7 @@ describe('BookController', () => {
 
       jest
         .spyOn(bookService, 'findBookByCategoryId')
-        .mockResolvedValue(expected as any);
+        .mockResolvedValue(expected);
 
       const result = await controller.findBookByCategoryId('cat-1', query);
 

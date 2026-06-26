@@ -81,7 +81,7 @@ export class AuthService {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }
@@ -134,7 +134,7 @@ export class AuthService {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }

@@ -121,7 +121,7 @@ export class AuthorService {
         ...author,
         bookCount: author._count.book,
       };
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Author not found');
     }
   }
@@ -164,7 +164,7 @@ export class AuthorService {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }
@@ -222,7 +222,7 @@ export class AuthorService {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }

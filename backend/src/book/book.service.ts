@@ -167,7 +167,7 @@ export class BookService {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Book not found');
     }
   }
@@ -344,7 +344,7 @@ export class BookService {
           deletedAt: true,
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }
@@ -388,7 +388,7 @@ export class BookService {
           deletedAt: true,
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }

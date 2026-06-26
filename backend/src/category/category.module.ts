@@ -8,4 +8,4 @@ import { CategoryController } from './category.controller';
   controllers: [CategoryController],
   providers: [CategoryService, PrismaService],
 })
-export class CategoryModule { }
+export class CategoryModule {}

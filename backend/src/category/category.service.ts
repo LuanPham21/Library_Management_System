@@ -122,7 +122,7 @@ export class CategoryService {
         ...category,
         bookCount: category._count.book,
       };
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Author not found');
     }
   }
@@ -165,7 +165,7 @@ export class CategoryService {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }
@@ -220,7 +220,7 @@ export class CategoryService {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }

@@ -153,7 +153,7 @@ export class UserService {
         ...user,
         borrowRecordCount: user._count.borrowRecords,
       };
-    } catch (error) {
+    } catch {
       throw new NotFoundException('User not found');
     }
   }
@@ -244,7 +244,7 @@ export class UserService {
           deletedAt: true,
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }
@@ -287,7 +287,7 @@ export class UserService {
           deletedAt: true,
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }

@@ -33,7 +33,7 @@ describe('CategoryController', () => {
       const dto = { name: 'Programming' };
       const expected = { id: 'cat-1', name: 'Programming' };
 
-      jest.spyOn(categoryService, 'create').mockResolvedValue(expected as any);
+      jest.spyOn(categoryService, 'create').mockResolvedValue(expected);
 
       const result = await controller.create(dto);
 
@@ -50,7 +50,7 @@ describe('CategoryController', () => {
         meta: { page: 1, pageSize: 10, total: 0, totalPages: 0 },
       };
 
-      jest.spyOn(categoryService, 'findAll').mockResolvedValue(expected as any);
+      jest.spyOn(categoryService, 'findAll').mockResolvedValue(expected);
 
       const result = await controller.findAll(query);
 

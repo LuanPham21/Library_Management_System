@@ -7,4 +7,4 @@ import { PrismaService } from 'src/prisma/prisma.service';
   controllers: [RoleController],
   providers: [RoleService, PrismaService],
 })
-export class RoleModule { }
+export class RoleModule {}

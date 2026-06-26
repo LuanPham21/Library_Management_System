@@ -1,6 +1,12 @@
+import type { Request } from 'express';
+import { Reflector } from '@nestjs/core';
 import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 
-import { Reflector } from '@nestjs/core';
+import type { Profile } from 'src/common/types/profile.type';
+
+interface RequestWithUser extends Request {
+  user: Profile;
+}
 
 @Injectable()
 export class RolesGuard implements CanActivate {
@@ -16,7 +22,7 @@ export class RolesGuard implements CanActivate {
       return true;
     }
 
-    const request = context.switchToHttp().getRequest();
+    const request = context.switchToHttp().getRequest<RequestWithUser>();
 
     const user = request.user;
 
@@ -24,6 +30,6 @@ export class RolesGuard implements CanActivate {
       return false;
     }
 
-    return requiredRoles.includes(user.role?.name);
+    return requiredRoles.includes(user.role?.name ?? '');
   }
 }

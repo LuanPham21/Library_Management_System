@@ -118,7 +118,7 @@ export class RoleService {
         ...role,
         userCount: role._count.user,
       };
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Role not found');
     }
   }
@@ -147,7 +147,7 @@ export class RoleService {
           deletedAt: true,
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }
@@ -198,7 +198,7 @@ export class RoleService {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }

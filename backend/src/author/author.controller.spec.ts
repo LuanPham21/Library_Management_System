@@ -33,7 +33,7 @@ describe('AuthorController', () => {
       const dto = { name: 'Robert C. Martin' };
       const expected = { id: 'author-1', name: 'Robert C. Martin' };
 
-      jest.spyOn(authorService, 'create').mockResolvedValue(expected as any);
+      jest.spyOn(authorService, 'create').mockResolvedValue(expected);
 
       const result = await controller.create(dto);
 
@@ -50,7 +50,7 @@ describe('AuthorController', () => {
         meta: { page: 1, pageSize: 10, total: 0, totalPages: 0 },
       };
 
-      jest.spyOn(authorService, 'findAll').mockResolvedValue(expected as any);
+      jest.spyOn(authorService, 'findAll').mockResolvedValue(expected);
 
       const result = await controller.findAll(query);
 

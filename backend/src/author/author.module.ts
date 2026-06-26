@@ -8,4 +8,4 @@ import { PrismaService } from 'src/prisma/prisma.service';
   controllers: [AuthorController],
   providers: [AuthorService, PrismaService],
 })
-export class AuthorModule { }
+export class AuthorModule {}

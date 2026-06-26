@@ -32,18 +32,19 @@ describe('BorrowRecordService', () => {
         quantity: 2,
       });
 
-      prismaMock.$transaction.mockImplementation((cb: any) =>
-        cb({
-          borrowRecord: {
-            create: jest.fn().mockResolvedValue({
-              id: 'borrow-1',
-              status: BorrowStatus.BORROWED,
-            }),
-          },
-          book: {
-            update: jest.fn().mockResolvedValue({ id: 'book-1' }),
-          },
-        }),
+      prismaMock.$transaction.mockImplementation(
+        (cb: (tx: unknown) => unknown) =>
+          cb({
+            borrowRecord: {
+              create: jest.fn().mockResolvedValue({
+                id: 'borrow-1',
+                status: BorrowStatus.BORROWED,
+              }),
+            },
+            book: {
+              update: jest.fn().mockResolvedValue({ id: 'book-1' }),
+            },
+          }),
       );
 
       const result = await service.create({
@@ -244,12 +245,13 @@ describe('BorrowRecordService', () => {
         status: BorrowStatus.BORROWED,
       });
 
-      prismaMock.$transaction.mockImplementation((cb: any) =>
-        cb({
-          book: {
-            update: jest.fn().mockResolvedValue({ id: 'book-1' }),
-          },
-        }),
+      prismaMock.$transaction.mockImplementation(
+        (cb: (tx: unknown) => unknown) =>
+          cb({
+            book: {
+              update: jest.fn().mockResolvedValue({ id: 'book-1' }),
+            },
+          }),
       );
 
       prismaMock.borrowRecord.update.mockResolvedValue({
@@ -297,8 +299,9 @@ describe('BorrowRecordService', () => {
       });
 
       const bookUpdateMock = jest.fn();
-      prismaMock.$transaction.mockImplementation((cb: any) =>
-        cb({ book: { update: bookUpdateMock } }),
+      prismaMock.$transaction.mockImplementation(
+        (cb: (tx: unknown) => unknown) =>
+          cb({ book: { update: bookUpdateMock } }),
       );
 
       prismaMock.borrowRecord.update.mockResolvedValue({

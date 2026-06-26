@@ -1,5 +1,5 @@
-import * as bcrypt from 'bcrypt';
+import bcrypt from 'bcrypt';
 
-export const hashPassword = (password: string): string => {
+export function hashPassword(password: string): string {
   return bcrypt.hashSync(password, 10);
-};
+}

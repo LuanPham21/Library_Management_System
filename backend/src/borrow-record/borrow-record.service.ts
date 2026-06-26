@@ -203,7 +203,7 @@ export class BorrowRecordService {
         ...record,
         status: getBorrowStatus(record.status, record.dueDate),
       };
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Borrow record not found');
     }
   }
@@ -476,7 +476,7 @@ export class BorrowRecordService {
           },
         });
       });
-    } catch (error) {
+    } catch {
       throw new NotFoundException('Something went wrong');
     }
   }

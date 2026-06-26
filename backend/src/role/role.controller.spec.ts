@@ -33,7 +33,7 @@ describe('RoleController', () => {
       const dto = { name: 'Admin' };
       const expected = { id: 'role-1', name: 'Admin' };
 
-      jest.spyOn(roleService, 'create').mockResolvedValue(expected as any);
+      jest.spyOn(roleService, 'create').mockResolvedValue(expected);
 
       const result = await controller.create(dto);
 
@@ -50,7 +50,7 @@ describe('RoleController', () => {
         meta: { page: 1, pageSize: 10, total: 0, totalPages: 0 },
       };
 
-      jest.spyOn(roleService, 'findAll').mockResolvedValue(expected as any);
+      jest.spyOn(roleService, 'findAll').mockResolvedValue(expected);
 
       const result = await controller.findAll(query);
 

@@ -54,7 +54,7 @@ describe('UserController', () => {
         meta: { page: 1, pageSize: 10, total: 0, totalPages: 0 },
       };
 
-      jest.spyOn(userService, 'findAll').mockResolvedValue(expected as any);
+      jest.spyOn(userService, 'findAll').mockResolvedValue(expected);
 
       const result = await controller.findAll(query);
 

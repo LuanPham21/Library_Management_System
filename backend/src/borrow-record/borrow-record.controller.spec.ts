@@ -76,9 +76,7 @@ describe('BorrowRecordController', () => {
         },
       };
 
-      jest
-        .spyOn(borrowRecordService, 'findAll')
-        .mockResolvedValue(expected as any);
+      jest.spyOn(borrowRecordService, 'findAll').mockResolvedValue(expected);
 
       const result = await controller.findAll(query);
 
