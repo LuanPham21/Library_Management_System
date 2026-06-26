@@ -28,8 +28,8 @@ import type {
   AuthorListItem,
 } from "../../lib/types/author.type";
 import { Toolbar } from "../../components/ui/toolbar";
-import { buildAuthorColumns, buildBookColumns } from "./author.columns";
 import { useBooksByAuthorId } from "../../hooks/useBook";
+import { buildAuthorColumns, buildBookColumns } from "./author.columns";
 
 const { Title, Text } = Typography;
 const LIMIT = 10;
@@ -134,7 +134,7 @@ const DetailModal: React.FC<{
                 loading={isLoadingBook}
                 columns={buildBookColumns()}
                 size="small"
-                scroll={{ y: 240 }}
+                scroll={{ x: 500, y: 240 }}
                 pagination={{
                   current: page,
                   pageSize: BOOK_LIMIT,

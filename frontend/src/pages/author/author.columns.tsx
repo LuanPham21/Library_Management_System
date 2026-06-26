@@ -2,7 +2,9 @@ import type { ColumnsType } from "antd/es/table";
 import { Button, Space, Tag, Typography } from "antd";
 import { DeleteOutlined, EditOutlined, EyeOutlined } from "@ant-design/icons";
 
+import { ROLES } from "../../hooks/usePermission";
 import type { BookDetail } from "../../lib/types/book.type";
+import { CanAccess } from "../../components/ui/canAccess";
 import type { AuthorListItem } from "../../lib/types/author.type";
 
 const { Text } = Typography;
@@ -91,17 +93,21 @@ export const buildAuthorColumns = ({
         >
           Chi tiết
         </Button>
-        <Button
-          size="small"
-          icon={<EditOutlined />}
-          onClick={() => onEdit(record)}
-        />
-        <Button
-          size="small"
-          danger
-          icon={<DeleteOutlined />}
-          onClick={() => onDelete(record)}
-        />
+        <CanAccess roles={[ROLES.ADMIN]}>
+          <Button
+            size="small"
+            icon={<EditOutlined />}
+            onClick={() => onEdit(record)}
+          />
+        </CanAccess>
+        <CanAccess roles={[ROLES.ADMIN]}>
+          <Button
+            size="small"
+            danger
+            icon={<DeleteOutlined />}
+            onClick={() => onDelete(record)}
+          />
+        </CanAccess>
       </Space>
     ),
   },

@@ -1,7 +1,11 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 
-export const CurrentUser = createParamDecorator((_, ctx: ExecutionContext) => {
-  const request = ctx.switchToHttp().getRequest();
+import { Profile } from '../types/profile.type';
 
-  return request.user;
-});
+export const CurrentUser = createParamDecorator(
+  (_, ctx: ExecutionContext): Profile => {
+    const request = ctx.switchToHttp().getRequest();
+
+    return request.user;
+  },
+);

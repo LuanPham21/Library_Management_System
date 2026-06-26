@@ -35,13 +35,14 @@ export const useBorrowRecords = (query: BorrowRecordQueryDto = {}) =>
 export const useBorrowRecordByBookId = (
   id: string,
   query: BorrowRecordQueryDto = {},
+  options?: { enabled?: boolean },
 ) =>
   useQuery({
     queryKey: borrowRecordKeys.listBorrowRecordByBook(id, query),
     queryFn: () => BorrowRecordService.getBorrowRecordByBookId(id, query),
     placeholderData: keepPreviousData,
     staleTime: 15_000,
-    enabled: !!id,
+    enabled: (options?.enabled ?? true) && !!id,
   });
 
 export const useBorrowRecordByUserId = (

@@ -7,6 +7,7 @@ import {
   UserOutlined,
 } from "@ant-design/icons";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Breadcrumb, Button, Dropdown, Layout, type MenuProps } from "antd";
 import { Outlet, useLocation, NavLink, Navigate, Link } from "react-router-dom";
 
@@ -17,17 +18,22 @@ import { authStorage } from "../lib/config/auth.config";
 import { useBreadcrumbs } from "../hooks/useBreadcrumb";
 
 import { Drawer, Grid } from "antd";
+import { usePermission } from "../hooks/usePermission";
 
 const AppLayout: React.FC = () => {
   const { useBreakpoint } = Grid;
 
+  const navigate = useNavigate();
+  const location = useLocation();
   const screens = useBreakpoint();
+  const { isAdmin } = usePermission();
+  const breadcrumbs = useBreadcrumbs(location.pathname);
+
   const isMobile = !screens.md;
 
   const { Sider } = Layout;
   const [collapsed, setCollapsed] = useState(false);
 
-  const location = useLocation();
   const { mutate: logout } = useLogout();
 
   if (!authStorage.isLoggedIn()) {
@@ -37,18 +43,17 @@ const AppLayout: React.FC = () => {
   const pageTitle =
     NAV_BAR.find((n) => n.path === location.pathname)?.label ??
     "Bảng điều kiển";
-  const breadcrumbs = useBreadcrumbs(location.pathname);
 
   const items: MenuProps["items"] = [
-    // {
-    //   key: "profile",
-    //   label: "Thông tin cá nhân",
-    //   icon: <UserOutlined />,
-    //   onClick: () => navigate("/profile"),
-    // },
-    // {
-    //   type: "divider",
-    // },
+    {
+      key: "profile",
+      label: "Thông tin cá nhân",
+      icon: <UserOutlined />,
+      onClick: () => navigate("/profile"),
+    },
+    {
+      type: "divider",
+    },
     {
       key: "logout",
       label: "Đăng xuất",
@@ -84,18 +89,21 @@ const AppLayout: React.FC = () => {
             </NavLink>
 
             <nav className="db-sidebar__nav">
-              {NAV_BAR.map((item) => (
-                <NavLink
-                  key={item.key}
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `db-sidebar__link${isActive ? " db-sidebar__link--active" : ""}`
-                  }
-                >
-                  <span className="sidebar__icon">{item.icon}</span>
-                  <span className="sidebar__title">{item.label}</span>
-                </NavLink>
-              ))}
+              {NAV_BAR.map(
+                (item) =>
+                  (!item.adminOnly || isAdmin) && (
+                    <NavLink
+                      key={item.key}
+                      to={item.path}
+                      className={({ isActive }) =>
+                        `db-sidebar__link${isActive ? " db-sidebar__link--active" : ""}`
+                      }
+                    >
+                      <span className="sidebar__icon">{item.icon}</span>
+                      <span className="sidebar__title">{item.label}</span>
+                    </NavLink>
+                  ),
+              )}
             </nav>
           </aside>
         </Drawer>
@@ -120,18 +128,21 @@ const AppLayout: React.FC = () => {
             </NavLink>
 
             <nav className="db-sidebar__nav">
-              {NAV_BAR.map((item) => (
-                <NavLink
-                  key={item.key}
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `db-sidebar__link${isActive ? " db-sidebar__link--active" : ""}`
-                  }
-                >
-                  <span className="sidebar__icon">{item.icon}</span>
-                  <span className="sidebar__title">{item.label}</span>
-                </NavLink>
-              ))}
+              {NAV_BAR.map(
+                (item) =>
+                  (!item.adminOnly || isAdmin) && (
+                    <NavLink
+                      key={item.key}
+                      to={item.path}
+                      className={({ isActive }) =>
+                        `db-sidebar__link${isActive ? " db-sidebar__link--active" : ""}`
+                      }
+                    >
+                      <span className="sidebar__icon">{item.icon}</span>
+                      <span className="sidebar__title">{item.label}</span>
+                    </NavLink>
+                  ),
+              )}
             </nav>
           </aside>
         </Sider>

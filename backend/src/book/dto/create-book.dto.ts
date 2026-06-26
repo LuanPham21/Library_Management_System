@@ -1,26 +1,27 @@
-import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { IsEmpty, IsNumber, IsOptional, IsString } from "class-validator";
+import { IsNumber, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateBookDto {
-    @ApiProperty()
-    @IsString()
-    title: string;
+  @ApiProperty()
+  @IsString()
+  title: string;
 
-    @ApiProperty()
-    @IsString()
-    description: string;
+  @ApiProperty()
+  @IsOptional()
+  @IsString()
+  description: string;
 
-    @ApiProperty()
-    @IsNumber()
-    quantity: number;
+  @ApiProperty()
+  @IsNumber()
+  quantity: number;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsString()
-    categoryId?: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  categoryId?: string;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsString()
-    authorId?: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  authorId?: string;
 }

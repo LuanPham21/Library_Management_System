@@ -232,7 +232,7 @@ export class UserService {
         dataUpdate.password = hashPassword(updateUserDto.password);
       }
 
-      return this.prismaService.user.update({
+      return await this.prismaService.user.update({
         where: { id },
         data: dataUpdate,
         select: {
@@ -275,7 +275,7 @@ export class UserService {
         deletedAt: new Date(),
       };
 
-      return this.prismaService.user.update({
+      return await this.prismaService.user.update({
         where: { id },
         data: dataUpdate,
         select: {

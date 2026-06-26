@@ -2,16 +2,18 @@ import { Injectable } from '@nestjs/common';
 import { BorrowStatus } from '@prisma/client';
 
 import { PrismaService } from 'src/prisma/prisma.service';
+import type { Profile } from 'src/common/types/profile.type';
 
 @Injectable()
 export class DashboardService {
   constructor(private readonly prismaService: PrismaService) {}
 
-  async getStats() {
+  async getStats(user: Profile) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const isAdmin = user.role?.name === 'Admin';
 
     const [
       totalBooks,
@@ -46,28 +48,35 @@ export class DashboardService {
         },
       }),
 
-      this.prismaService.borrowRecord.count({
-        where: {
-          status: BorrowStatus.BORROWED,
-        },
-      }),
+      isAdmin
+        ? this.prismaService.borrowRecord.count({
+            where: {
+              status: BorrowStatus.BORROWED,
+            },
+          })
+        : 0,
 
-      this.prismaService.borrowRecord.count({
-        where: {
-          status: BorrowStatus.Returned,
-          returnDate: {
-            gte: startOfMonth,
-          },
-        },
-      }),
-      this.prismaService.borrowRecord.count({
-        where: {
-          status: BorrowStatus.BORROWED,
-          dueDate: {
-            lt: today,
-          },
-        },
-      }),
+      isAdmin
+        ? this.prismaService.borrowRecord.count({
+            where: {
+              status: BorrowStatus.Returned,
+              returnDate: {
+                gte: startOfMonth,
+              },
+            },
+          })
+        : 0,
+
+      isAdmin
+        ? this.prismaService.borrowRecord.count({
+            where: {
+              status: BorrowStatus.BORROWED,
+              dueDate: {
+                lt: today,
+              },
+            },
+          })
+        : 0,
     ]);
 
     return {

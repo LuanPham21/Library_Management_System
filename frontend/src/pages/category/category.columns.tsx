@@ -1,7 +1,9 @@
 import type { ColumnsType } from "antd/es/table";
-
-import type { BookDetail } from "../../lib/types/book.type";
 import { Button, Space, Tag, Typography } from "antd";
+
+import { ROLES } from "../../hooks/usePermission";
+import { CanAccess } from "../../components/ui/canAccess";
+import type { BookDetail } from "../../lib/types/book.type";
 import type { CategoryListItem } from "../../lib/types/category.type";
 import { EyeOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 
@@ -91,17 +93,21 @@ export const buildCategoryColumns = ({
         >
           Chi tiết
         </Button>
-        <Button
-          size="small"
-          icon={<EditOutlined />}
-          onClick={() => onEdit(r)}
-        />
-        <Button
-          size="small"
-          danger
-          icon={<DeleteOutlined />}
-          onClick={() => onDelete(r)}
-        />
+        <CanAccess roles={[ROLES.ADMIN]}>
+          <Button
+            size="small"
+            icon={<EditOutlined />}
+            onClick={() => onEdit(r)}
+          />
+        </CanAccess>
+        <CanAccess roles={[ROLES.ADMIN]}>
+          <Button
+            size="small"
+            danger
+            icon={<DeleteOutlined />}
+            onClick={() => onDelete(r)}
+          />
+        </CanAccess>
       </Space>
     ),
   },

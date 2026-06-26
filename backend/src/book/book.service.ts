@@ -138,9 +138,9 @@ export class BookService {
     };
   }
 
-  findOne(id: string) {
+  async findOne(id: string) {
     try {
-      return this.prismaService.book.findUniqueOrThrow({
+      return await this.prismaService.book.findUniqueOrThrow({
         where: { id },
         select: {
           id: true,
@@ -328,7 +328,7 @@ export class BookService {
     }
 
     try {
-      return this.prismaService.book.update({
+      return await this.prismaService.book.update({
         where: { id },
         data: {
           ...updateBookDto,
@@ -375,7 +375,7 @@ export class BookService {
         deletedAt: new Date(),
       };
 
-      return this.prismaService.book.update({
+      return await this.prismaService.book.update({
         where: { id },
         data: dataUpdate,
         select: {

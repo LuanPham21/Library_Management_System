@@ -2,12 +2,14 @@ import type { ColumnsType } from "antd/es/table";
 import { Button, Space, Tag, Typography } from "antd";
 import { EyeOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 
-import type { BorrowStatus } from "../../lib/enum/library";
 import type {
   BookBase,
   BookListItem,
   BorrowRecord,
 } from "../../lib/types/book.type";
+import { ROLES } from "../../hooks/usePermission";
+import { CanAccess } from "../../components/ui/canAccess";
+import type { BorrowStatus } from "../../lib/enum/library";
 
 const { Text } = Typography;
 
@@ -148,17 +150,21 @@ export const buildBookColumns = ({
         >
           Chi tiết
         </Button>
-        <Button
-          size="small"
-          icon={<EditOutlined />}
-          onClick={() => onEdit(r)}
-        />
-        <Button
-          size="small"
-          danger
-          icon={<DeleteOutlined />}
-          onClick={() => onDelete(r)}
-        />
+        <CanAccess roles={[ROLES.ADMIN]}>
+          <Button
+            size="small"
+            icon={<EditOutlined />}
+            onClick={() => onEdit(r)}
+          />
+        </CanAccess>
+        <CanAccess roles={[ROLES.ADMIN]}>
+          <Button
+            size="small"
+            danger
+            icon={<DeleteOutlined />}
+            onClick={() => onDelete(r)}
+          />
+        </CanAccess>
       </Space>
     ),
   },

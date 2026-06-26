@@ -134,7 +134,7 @@ const DetailModal: React.FC<{
                 loading={isLoadingBorrow}
                 columns={buildBorrowColumns()}
                 size="small"
-                scroll={{ y: 240 }}
+                scroll={{ x: 500, y: 240 }}
                 pagination={{
                   current: page,
                   pageSize: BORROW_LIMIT,

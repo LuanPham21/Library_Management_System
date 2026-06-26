@@ -17,11 +17,12 @@ export const useDashboardStats = () =>
     refetchOnWindowFocus: true,
   });
 
-export const useRecentBorrows = () =>
+export const useRecentBorrows = (options?: { enabled?: boolean }) =>
   useQuery({
     queryKey: dashboardKeys.recentBorrows(),
     queryFn: DashboardService.getRecentBorrows,
     staleTime: 10_000,
+    enabled: options?.enabled ?? true,
   });
 
 export const useTopBooks = () =>

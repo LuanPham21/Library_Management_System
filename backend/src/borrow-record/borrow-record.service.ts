@@ -7,7 +7,10 @@ import { BorrowStatus, Prisma } from '@prisma/client';
 
 import { PrismaService } from 'src/prisma/prisma.service';
 import { GetBorrowRecordDto } from './dto/get-borrow-record.dto';
-import { getBorrowStatus } from 'src/helper/get-borrrow-status';
+import {
+  buildStatusWhere,
+  getBorrowStatus,
+} from 'src/helper/get-borrrow-status';
 import { CreateBorrowRecordDto } from './dto/create-borrow-record.dto';
 import { UpdateBorrowRecordDto } from './dto/update-borrow-record.dto';
 
@@ -55,10 +58,14 @@ export class BorrowRecordService {
   }
 
   async findAll(query: GetBorrowRecordDto) {
-    const { page, pageSize, search } = query;
+    const { page, pageSize, search, status } = query;
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
     const skip = (page - 1) * pageSize;
-    const where: Prisma.BorrowRecordWhereInput = {};
+    const where: Prisma.BorrowRecordWhereInput = {
+      ...buildStatusWhere(status),
+    };
 
     if (search) {
       where.OR = [
@@ -101,7 +108,7 @@ export class BorrowRecordService {
       ];
     }
 
-    const [borrowRecord, total] = await Promise.all([
+    const [borrowRecord, total, totalOverDue] = await Promise.all([
       this.prismaService.borrowRecord.findMany({
         where: where,
         skip,
@@ -138,6 +145,14 @@ export class BorrowRecordService {
       this.prismaService.borrowRecord.count({
         where,
       }),
+
+      this.prismaService.borrowRecord.count({
+        where: {
+          ...where,
+          status: BorrowStatus.BORROWED,
+          dueDate: { lt: today },
+        },
+      }),
     ]);
 
     return {
@@ -150,6 +165,7 @@ export class BorrowRecordService {
         page,
         pageSize,
         total,
+        totalOverDue,
         totalPages: Math.ceil(total / pageSize),
       },
     };
@@ -193,11 +209,14 @@ export class BorrowRecordService {
   }
 
   async findBorrowRecordByBookId(id: string, query: GetBorrowRecordDto) {
-    const { page, pageSize, search } = query;
+    const { page, pageSize, search, status } = query;
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
     const skip = (page - 1) * pageSize;
     const where: Prisma.BorrowRecordWhereInput = {
       bookId: id,
+      ...buildStatusWhere(status),
     };
 
     if (search) {
@@ -235,7 +254,7 @@ export class BorrowRecordService {
       ];
     }
 
-    const [borrowRecord, total] = await Promise.all([
+    const [borrowRecord, total, totalOverDue] = await Promise.all([
       this.prismaService.borrowRecord.findMany({
         where: where,
         skip,
@@ -270,6 +289,14 @@ export class BorrowRecordService {
       this.prismaService.borrowRecord.count({
         where,
       }),
+
+      this.prismaService.borrowRecord.count({
+        where: {
+          ...where,
+          status: BorrowStatus.BORROWED,
+          dueDate: { lt: today },
+        },
+      }),
     ]);
 
     return {
@@ -282,17 +309,21 @@ export class BorrowRecordService {
         page,
         pageSize,
         total,
+        totalOverDue,
         totalPages: Math.ceil(total / pageSize),
       },
     };
   }
 
   async findBorrowRecordByUserId(id: string, query: GetBorrowRecordDto) {
-    const { page, pageSize, search } = query;
+    const { page, pageSize, search, status } = query;
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
     const skip = (page - 1) * pageSize;
     const where: Prisma.BorrowRecordWhereInput = {
       userId: id,
+      ...buildStatusWhere(status),
     };
 
     if (search) {
@@ -330,7 +361,7 @@ export class BorrowRecordService {
       ];
     }
 
-    const [borrowRecord, total] = await Promise.all([
+    const [borrowRecord, total, totalOverDue] = await Promise.all([
       this.prismaService.borrowRecord.findMany({
         where: where,
         skip,
@@ -365,6 +396,14 @@ export class BorrowRecordService {
       this.prismaService.borrowRecord.count({
         where,
       }),
+
+      this.prismaService.borrowRecord.count({
+        where: {
+          ...where,
+          status: BorrowStatus.BORROWED,
+          dueDate: { lt: today },
+        },
+      }),
     ]);
 
     return {
@@ -377,6 +416,7 @@ export class BorrowRecordService {
         page,
         pageSize,
         total,
+        totalOverDue,
         totalPages: Math.ceil(total / pageSize),
       },
     };
@@ -396,7 +436,7 @@ export class BorrowRecordService {
     }
 
     try {
-      return this.prismaService.$transaction(async (tx) => {
+      return await this.prismaService.$transaction(async (tx) => {
         if (updateBorrowRecordDto.status === BorrowStatus.Returned) {
           await tx.book.update({
             where: {

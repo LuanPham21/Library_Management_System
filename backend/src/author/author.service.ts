@@ -139,7 +139,7 @@ export class AuthorService {
     }
 
     try {
-      return this.prismaService.author.update({
+      return await this.prismaService.author.update({
         where: { id },
         data: {
           ...updateAuthorDto,
@@ -200,7 +200,7 @@ export class AuthorService {
         deletedAt: new Date(),
       };
 
-      return this.prismaService.author.update({
+      return await this.prismaService.author.update({
         where: { id },
         data: dataUpdate,
         select: {

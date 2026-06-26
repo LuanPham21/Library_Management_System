@@ -133,7 +133,7 @@ export class RoleService {
     }
 
     try {
-      return this.prismaService.role.update({
+      return await this.prismaService.role.update({
         where: { id },
         data: {
           ...updateRoleDto,
@@ -180,7 +180,7 @@ export class RoleService {
         deletedAt: new Date(),
       };
 
-      return this.prismaService.role.update({
+      return await this.prismaService.role.update({
         where: { id },
         data: dataUpdate,
         select: {

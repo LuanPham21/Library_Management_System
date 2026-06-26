@@ -19,28 +19,31 @@ import { Roles } from 'src/common/decorators/roles.decorator';
 export class RoleController {
   constructor(private readonly roleService: RoleService) {}
 
-  @Roles('Adminatrator')
+  @Roles('Admin')
   @Post()
   create(@Body() createRoleDto: CreateRoleDto) {
     return this.roleService.create(createRoleDto);
   }
 
+  @Roles('Admin')
   @Get()
   findAll(@Query() query: GetRolesDto) {
     return this.roleService.findAll(query);
   }
 
+  @Roles('Admin')
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.roleService.findOne(id);
   }
 
-  @Roles('Adminatrator')
+  @Roles('Admin')
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateRoleDto: UpdateRoleDto) {
     return this.roleService.update(id, updateRoleDto);
   }
 
+  @Roles('Admin')
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.roleService.remove(id);

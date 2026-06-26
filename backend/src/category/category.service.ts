@@ -140,7 +140,7 @@ export class CategoryService {
     }
 
     try {
-      return this.prismaService.category.update({
+      return await this.prismaService.category.update({
         where: { id },
         data: {
           ...updateCategoryDto,
@@ -198,7 +198,7 @@ export class CategoryService {
         deletedAt: new Date(),
       };
 
-      return this.prismaService.category.update({
+      return await this.prismaService.category.update({
         where: { id },
         data: dataUpdate,
         select: {

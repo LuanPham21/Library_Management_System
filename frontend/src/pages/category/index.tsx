@@ -134,7 +134,7 @@ const DetailModal: React.FC<{
                 loading={isLoadingBook}
                 columns={buildBookColumns()}
                 size="small"
-                scroll={{ y: 240 }}
+                scroll={{ x: 500, y: 240 }}
                 pagination={{
                   current: page,
                   pageSize: BOOK_LIMIT,

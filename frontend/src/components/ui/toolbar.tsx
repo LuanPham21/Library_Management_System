@@ -1,5 +1,8 @@
 import { Input, Button } from "antd";
 
+import { ROLES } from "../../hooks/usePermission";
+import { CanAccess } from "./canAccess";
+
 type Props = {
   placeholder: string;
   searchInput: string;
@@ -30,7 +33,9 @@ export const Toolbar = ({
         onClear={onClear}
       />
 
-      <Button onClick={onCreate}>{btnTitle}</Button>
+      <CanAccess roles={[ROLES.ADMIN]}>
+        <Button onClick={onCreate}>{btnTitle}</Button>
+      </CanAccess>
     </div>
   );
 };

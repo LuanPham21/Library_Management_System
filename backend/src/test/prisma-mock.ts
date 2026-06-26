@@ -1,8 +1,5 @@
 export const prismaMock = {
-  user: {
-    findUnique: jest.fn(),
-  },
-  book: {
+  author: {
     create: jest.fn(),
     findMany: jest.fn(),
     findUnique: jest.fn(),
@@ -10,7 +7,7 @@ export const prismaMock = {
     count: jest.fn(),
     update: jest.fn(),
   },
-  category: {
+  book: {
     create: jest.fn(),
     findMany: jest.fn(),
     findUnique: jest.fn(),
@@ -27,5 +24,30 @@ export const prismaMock = {
     count: jest.fn(),
     update: jest.fn(),
   },
+  category: {
+    create: jest.fn(),
+    findMany: jest.fn(),
+    findUnique: jest.fn(),
+    findUniqueOrThrow: jest.fn(),
+    count: jest.fn(),
+    update: jest.fn(),
+  },
+  role: {
+    create: jest.fn(),
+    findMany: jest.fn(),
+    findUnique: jest.fn(),
+    findUniqueOrThrow: jest.fn(),
+    count: jest.fn(),
+    update: jest.fn(),
+  },
+  user: {
+    create: jest.fn(),
+    findMany: jest.fn(),
+    findUnique: jest.fn(),
+    findUniqueOrThrow: jest.fn(),
+    count: jest.fn(),
+    update: jest.fn(),
+  },
   $transaction: jest.fn(),
+  $queryRaw: jest.fn(),
 };

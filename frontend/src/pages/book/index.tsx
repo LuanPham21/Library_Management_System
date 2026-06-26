@@ -13,6 +13,8 @@ import {
   Input,
   Select,
   InputNumber,
+  Col,
+  Row,
 } from "antd";
 import React, { useState } from "react";
 import { EditOutlined } from "@ant-design/icons";
@@ -32,7 +34,9 @@ import type {
 import { useAuthors } from "../../hooks/useAuthor";
 import { Toolbar } from "../../components/ui/toolbar";
 import { useCategories } from "../../hooks/useCategory";
+import { CanAccess } from "../../components/ui/canAccess";
 import type { BookPayload } from "../../lib/dto/book.dto";
+import { ROLES, usePermission } from "../../hooks/usePermission";
 import { buildBookColumns, buildBorrowColumns } from "./book.columns";
 import { useBorrowRecordByBookId } from "../../hooks/useBorrowRecord";
 
@@ -46,6 +50,7 @@ const DetailModal: React.FC<{
   onEdit: (b: BookDetail) => void;
 }> = ({ bookId, onClose, onEdit }) => {
   const [page, setPage] = useState(1);
+  const { isAdmin } = usePermission();
 
   const { data: book, isLoading } = useBook(bookId ?? "");
   const { data: borrow, isLoading: isLoadingBorrow } = useBorrowRecordByBookId(
@@ -55,6 +60,7 @@ const DetailModal: React.FC<{
       pageSize: BORROW_LIMIT,
       search: "",
     },
+    { enabled: isAdmin },
   );
 
   const borrows = borrow?.data ?? [];
@@ -140,34 +146,36 @@ const DetailModal: React.FC<{
             </Descriptions.Item>
           </Descriptions>
 
-          <div>
-            <Title level={5} style={{ marginBottom: 12 }}>
-              Lịch sử mượn ({borrows.length ?? 0})
-            </Title>
-            {borrows && borrows.length > 0 ? (
-              <Table
-                rowKey="id"
-                dataSource={borrows}
-                loading={isLoadingBorrow}
-                columns={buildBorrowColumns()}
-                size="small"
-                scroll={{ y: 240 }}
-                pagination={{
-                  current: page,
-                  pageSize: BORROW_LIMIT,
-                  total,
-                  onChange: (p) => setPage(p),
-                  showTotal: (t) => `Tổng ${t} phiếu mượn`,
-                  showSizeChanger: false,
-                }}
-              />
-            ) : (
-              <Empty
-                description="Chưa có lượt mượn nào"
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
-              />
-            )}
-          </div>
+          <CanAccess roles={[ROLES.ADMIN]}>
+            <div>
+              <Title level={5} style={{ marginBottom: 12 }}>
+                Lịch sử mượn ({borrows.length ?? 0})
+              </Title>
+              {borrows && borrows.length > 0 ? (
+                <Table
+                  rowKey="id"
+                  dataSource={borrows}
+                  loading={isLoadingBorrow}
+                  columns={buildBorrowColumns()}
+                  size="small"
+                  scroll={{ x: 500, y: 240 }}
+                  pagination={{
+                    current: page,
+                    pageSize: BORROW_LIMIT,
+                    total,
+                    onChange: (p) => setPage(p),
+                    showTotal: (t) => `Tổng ${t} phiếu mượn`,
+                    showSizeChanger: false,
+                  }}
+                />
+              ) : (
+                <Empty
+                  description="Chưa có lượt mượn nào"
+                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                />
+              )}
+            </div>
+          </CanAccess>
         </Space>
       ) : null}
     </Modal>
@@ -356,7 +364,40 @@ const BookPage: React.FC = () => {
           <Form.Item name="description" label="Mô tả">
             <Input.TextArea placeholder="Nhập mô tả…" rows={3} />
           </Form.Item>
-          <Space style={{ width: "100%" }} styles={{ item: { flex: 1 } }}>
+          <Row gutter={16}>
+            <Col xs={24} md={12}>
+              <Form.Item name="authorId" label="Tác giả">
+                <Select
+                  placeholder="Chọn tác giả…"
+                  allowClear
+                  showSearch
+                  filterOption={(input, opt) =>
+                    ((opt?.label as string) ?? "")
+                      .toLowerCase()
+                      .includes(input.toLowerCase())
+                  }
+                  options={authorOptions}
+                />
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} md={12}>
+              <Form.Item name="categoryId" label="Danh mục">
+                <Select
+                  placeholder="Chọn danh mục…"
+                  allowClear
+                  showSearch
+                  filterOption={(input, opt) =>
+                    ((opt?.label as string) ?? "")
+                      .toLowerCase()
+                      .includes(input.toLowerCase())
+                  }
+                  options={categoryOptions}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
+          {/* <Space style={{ width: "100%" }} styles={{ item: { flex: 1 } }}>
             <Form.Item name="authorId" label="Tác giả" style={{ flex: 1 }}>
               <Select
                 placeholder="Chọn tác giả…"
@@ -383,7 +424,7 @@ const BookPage: React.FC = () => {
                 options={categoryOptions}
               />
             </Form.Item>
-          </Space>
+          </Space> */}
           <Form.Item
             name="quantity"
             label="Số lượng"
